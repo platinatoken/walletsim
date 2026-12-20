@@ -37,6 +37,9 @@ jobs:
       - name: Rebase to site root for the custom domain
         run: node scripts/rebase-root.mjs
 
+      - name: Stamp service worker cache
+        run: node scripts/stamp-sw.mjs
+
       - name: Add SPA fallback
         run: |
           cp dist/public/index.html dist/public/404.html

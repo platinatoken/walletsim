@@ -1,8 +1,7 @@
-// Bump this when shipping so old caches get dropped.
-const CACHE_NAME = 'trust-wallet-v3';
+const CACHE_NAME = 'trust-wallet-v4';
 
-// Absolute paths: the app is served from a subpath, so ./ resolves wrongly
-// on deep links.
+// CACHE_NAME is stamped with the commit sha at build time so every deploy drops
+// the previous cache. Without that, phones keep serving an old build.
 const PRECACHE = ['/walletsim/', '/walletsim/manifest.json'];
 
 self.addEventListener('install', (event) => {
