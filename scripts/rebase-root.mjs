@@ -25,7 +25,12 @@ const assets = path.join(root, "assets");
 if (fs.existsSync(assets)) {
   for (const name of fs.readdirSync(assets)) {
     if (name.endsWith(".js") || name.endsWith(".css")) {
-      patch(path.join(assets, name), [["/walletsim/assets/", "/assets/"]]);
+      patch(path.join(assets, name), [
+        ["/walletsim/assets/", "/assets/"],
+        // Router base constant in the bundle.
+        ['ROUTER_BASE="/walletsim"', 'ROUTER_BASE="/"'],
+        ['"/walletsim"', '"/"'],
+      ]);
     }
   }
 }

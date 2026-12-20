@@ -34,6 +34,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/write-config.mjs
 
+      - name: Rebase to site root for the custom domain
+        run: node scripts/rebase-root.mjs
+
       - name: Add SPA fallback
         run: |
           cp dist/public/index.html dist/public/404.html
