@@ -35,9 +35,13 @@ function Router() {
   );
 }
 
+// Must match vite.config.ts `base`. scripts/rebase-root.mjs rewrites it to "/"
+// when the build moves to the custom domain.
+const ROUTER_BASE = "/walletsim";
+
 function App() {
   return (
-    <WouterRouter base={import.meta.env.BASE_URL}>
+    <WouterRouter base={ROUTER_BASE}>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <Toaster />
