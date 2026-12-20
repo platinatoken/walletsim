@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "LSxWrdysSqqCD3mmqKESQ"
+uri = "file://client/public/icon-source.png"
+type = "image"
+title = "wallet app icon"

@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+
+# env + local test database
+.env
+.env.local
+.tmpdb
+out_tg.txt
