@@ -16,6 +16,9 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname, "client"),
   build: {
+    // Phones here skew old. Without a target Vite emits modern-only output and
+    // pre-2020 browsers die on a parse error, showing a blank page.
+    target: ["es2017", "safari12", "chrome70", "firefox68", "edge79"],
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
   },
