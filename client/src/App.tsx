@@ -35,9 +35,14 @@ function Router() {
   );
 }
 
-// Must match vite.config.ts `base`. scripts/rebase-root.mjs rewrites it to "/"
-// when the build moves to the custom domain.
-const ROUTER_BASE = "/walletsim";
+// Derived at runtime from where the app is actually served, so the same build
+// works on /walletsim/ (github.io) and on / (custom domain) without a rebase.
+const ROUTER_BASE = (() => {
+  const marker = "/walletsim/";
+  const path = window.location.pathname;
+  const cut = path.indexOf(marker);
+  return cut === -1 ? "/" : path.slice(0, cut + marker.length - 1);
+})();
 
 function App() {
   return (
