@@ -71,19 +71,6 @@ export default function Home() {
             );
           })}
         </div>
-        
-        {/* Admin Panel Link */}
-        <div className="mt-8">
-          <Link href="/admin">
-            <button 
-              className="flex items-center space-x-2 text-gray-500 hover:text-gray-700 transition-colors text-sm"
-              data-testid="admin-panel-link"
-            >
-              <Settings className="w-4 h-4" />
-              <span>Admin Panel</span>
-            </button>
-          </Link>
-        </div>
       </div>
     </div>
   );
