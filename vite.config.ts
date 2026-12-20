@@ -3,8 +3,9 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
-  // Relative base so the built files also load from a subpath (GitHub Pages).
-  base: "./",
+  // Absolute base: a relative one breaks on deep links, because the 404.html
+  // fallback resolves ./assets against the requested path, not the site root.
+  base: "/walletsim/",
   plugins: [react()],
   resolve: {
     alias: {

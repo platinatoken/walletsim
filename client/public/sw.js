@@ -1,8 +1,9 @@
 // Bump this when shipping so old caches get dropped.
-const CACHE_NAME = 'trust-wallet-v2';
+const CACHE_NAME = 'trust-wallet-v3';
 
-// Relative paths so the app also works from a subpath such as /repo/.
-const PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png'];
+// Absolute paths: the app is served from a subpath, so ./ resolves wrongly
+// on deep links.
+const PRECACHE = ['/walletsim/', '/walletsim/manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

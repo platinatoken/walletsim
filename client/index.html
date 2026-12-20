@@ -7,7 +7,7 @@
     <meta name="description" content="Secure crypto wallet for managing digital assets" />
 
     <!-- PWA -->
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="manifest" href="/walletsim/manifest.json" />
     <meta name="theme-color" content="#3375BB" />
     <meta name="background-color" content="#3375BB" />
 
@@ -16,18 +16,18 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Trust Wallet" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/walletsim/icon-192.png" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="icon" type="image/png" href="/walletsim/icon-192.png" />
     <script>
       window.__WALLETSIM_CONFIG__ = { apiBaseUrl: "" };
     </script>
-    <script src="./config.js"></script>
+    <script src="/walletsim/config.js"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {});
+          navigator.serviceWorker.register('/walletsim/sw.js').catch(() => {});
         });
       }
     </script>
