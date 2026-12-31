@@ -1,6 +1,6 @@
 {
-  "include": ["client/src/**/*"],
-  "exclude": ["node_modules", "dist"],
+  "include": ["client/src/**/*", "local/**/*"],
+  "exclude": ["node_modules", "dist", "local/node_modules"],
   "compilerOptions": {
     "noEmit": true,
     "module": "ESNext",
@@ -15,7 +15,8 @@
     "baseUrl": ".",
     "types": ["node", "vite/client"],
     "paths": {
-      "@/*": ["./client/src/*"]
+      "@/*": ["./client/src/*"],
+      "@shared/*": ["./local/shared/*"]
     }
   }
 }

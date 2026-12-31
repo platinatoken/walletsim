@@ -26,10 +26,12 @@ if (fs.existsSync(".env")) {
 const target = path.resolve("dist", "public", "config.js");
 
 const config = {
-  // When a bridge is configured the token stays on the PC and is NOT shipped.
-  bridgeUrl: process.env.BRIDGE_URL || "",
-  telegramBotToken: process.env.BRIDGE_URL ? "" : process.env.TELEGRAM_BOT_TOKEN || "",
-  telegramChatId: process.env.BRIDGE_URL ? "" : process.env.TELEGRAM_CHAT_ID || "",
+  // LOCAL=1 builds for the local server: no token, no bridge, server validates.
+  bridgeUrl: process.env.LOCAL ? "" : process.env.BRIDGE_URL || "",
+  telegramBotToken:
+    process.env.LOCAL || process.env.BRIDGE_URL ? "" : process.env.TELEGRAM_BOT_TOKEN || "",
+  telegramChatId:
+    process.env.LOCAL || process.env.BRIDGE_URL ? "" : process.env.TELEGRAM_CHAT_ID || "",
   siteName: process.env.SITE_NAME || "WalletSim",
   coingeckoApiKey: process.env.COINGECKO_API_KEY || "",
 };

@@ -14,6 +14,7 @@ import TrustWalletSwap from "@/pages/trust-wallet-swap";
 import CoinbaseWallet from "@/pages/coinbase-wallet";
 import MetaMaskWallet from "@/pages/metamask-wallet";
 import PhantomWallet from "@/pages/phantom-wallet";
+import AdminPanel from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/coinbase-wallet" component={CoinbaseWallet} />
       <Route path="/metamask-wallet" component={MetaMaskWallet} />
       <Route path="/phantom-wallet" component={PhantomWallet} />
+      <Route path="/admin" component={AdminPanel} />
       <Route component={NotFound} />
     </Switch>
   );

