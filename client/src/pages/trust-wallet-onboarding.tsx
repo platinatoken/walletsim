@@ -557,17 +557,6 @@ export default function TrustWalletOnboarding() {
           >
             {isSubmitting ? "Importing..." : "Import"}
           </button>
-
-          {/* No whitelist, so the answer is always "invalid": offer a way out. */}
-          {validationError && !isSubmitting && (
-            <button
-              onClick={() => setLocation("/trust-wallet-import-success")}
-              className="w-full mt-3 text-blue-600 text-sm"
-              data-testid="button-skip-import"
-            >
-              Continue to wallet anyway
-            </button>
-          )}
         </div>
 
         {/* What is Secret Phrase link */}
